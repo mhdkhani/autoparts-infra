@@ -8,8 +8,14 @@ services:
       target: dev
       network: host                # npm ci during build: bridge DNS doesn't resolve on this machine
     volumes:
-      - ../backend:/app
-      - /app/node_modules          # keep the container's node_modules
+      # Dependencies come from the rebuilt image, including native Alpine binaries.
+      - ../backend/src:/app/src
+      - ../backend/drizzle:/app/drizzle
+      - ../backend/test:/app/test
+      - ../backend/drizzle.config.ts:/app/drizzle.config.ts
+      - ../backend/nest-cli.json:/app/nest-cli.json
+      - ../backend/tsconfig.json:/app/tsconfig.json
+      - ../backend/tsconfig.build.json:/app/tsconfig.build.json
     ports:
       - "${HOST_BACKEND_PORT:?}:${PORT:?}"
       - "${HOST_DEBUG_PORT:?}:${DEBUG_PORT:?}"   # Node inspector

@@ -100,8 +100,7 @@ docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
 
 (or uncomment `COMPOSE_FILE=docker-compose.yml:docker-compose.dev.yml` in `.env` and just run `docker compose up --build`)
 
-After adding an npm package to an app, rebuild with `-V` so the anonymous `node_modules` volume is replaced:
-`docker compose up -d --build -V backend`.
+After changing backend dependencies, run `docker compose up -d --no-deps --build backend`. The backend uses the dependencies installed in its image. For frontend dependency changes, use `docker compose up -d --no-deps --build -V frontend` to refresh its anonymous volumes.
 
 | URL | What |
 |---|---|
